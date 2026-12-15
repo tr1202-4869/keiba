@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>チップ競馬</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="チップ競馬">
+<meta name="application-name" content="チップ競馬">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2e7d3a">
 <meta name="claude:search" content="あそび用チップで遊ぶブラウザの競馬ゲーム。6頭の馬にオッズが付き、好きな馬に賭けてスタートすると、スタンドのある楕円の芝コースを馬が1周近く走り、レースは横からのカメラで先頭集団を追い、右上の小さなコース図に全員の位置が顔アイコンで表示され、最後の直線ではスローモーションの競り合いになり、着順に応じてチップが増減します。各馬の画像は自分の端末から選んで差し替えられ、馬の名前も変えられます。本物のお金は使わない、競馬シミュレーターやパーティーゲームのようなページです。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -523,6 +531,7 @@ function drawSide(){
   for(let k=Math.floor((camP-W/(g.SC*1.4))/cp)-1;k*cp<camP+W/(g.SC*1.4)+cp;k++){
     const x=sx(g,k*cp,1.4),c=cols[(Math.imul(k,2654435761)>>>0)%7];ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,yN+lw*1.6+cw*1.3,cw*0.75,0,Math.PI*2);ctx.fill();
   }
+  if(shooting){ctx.setTransform(1,0,0,1,0,0);return;}
   // label
   const fs=Math.max(12,H*0.045);ctx.font=`700 ${fs}px "Zen Kaku Gothic New",sans-serif`;ctx.textAlign='left';ctx.textBaseline='middle';
   const lp0=Math.max(...cur),t=goalFx?'ゴール！':bo&&!bo.end?'逆転技タイム':lp0>0.85?'ゴール前 スロー':phase==='running'?`残り ${Math.max(0,Math.round(remM(lp0)/100)*100)}m`:`芝${RD}m`,tw2=ctx.measureText(t).width;
@@ -638,10 +647,56 @@ function drawFx(){
   }
 }
 /* ---------- cut-in ---------- */
-let cut=null,goalFx=null;
+let cut=null,goalFx=null,shooting=false;
+// photo finish: render the finish line with no overlays, keep it as a still
+function takePhoto(w,rc,ts){
+  const svc=cur;
+  try{
+    cur=[...Array(N).keys()].map(i=>pos(rc,i,ts));
+    const sv=camP,sz=spanZ,sb=boW;shooting=true;camP=0.985;spanZ=0.85;
+    drawSide();
+    const g=sideGeo(),lineX=sx(g,1,1),wx=sx(g,cur[w],1);
+    const pc=document.createElement('canvas');pc.width=cv.width;pc.height=cv.height;
+    const c2=pc.getContext('2d');c2.drawImage(cv,0,0);
+    try{const d=c2.getImageData(0,0,pc.width,pc.height),a=d.data;
+      for(let k=0;k<a.length;k+=4){let v=0.3*a[k]+0.59*a[k+1]+0.11*a[k+2];v=Math.max(0,Math.min(255,(v-128)*1.18+128));a[k]=v*1.04;a[k+1]=v;a[k+2]=v*0.9;}
+      c2.putImageData(d,0,0);}catch(e){}
+    camP=sv;spanZ=sz;boW=sb;shooting=false;cur=svc;
+    return {pc,lineX,wx:wx-g.hw*laneS(w)*0.45,wy:laneY(g,w)};
+  }catch(e){shooting=false;cur=svc;return null;}
+}
+function drawPhoto(sh,t,w){
+  const {W,H}=G,a=Math.min(1,t/0.25);
+  ctx.save();ctx.globalAlpha=a;ctx.fillStyle='rgba(8,10,16,.82)';ctx.fillRect(0,0,W,H);
+  // source crop around the finish line (in css px)
+  const sh0=H*0.66,sw0=sh0*W/H*1.0,sy0=H*0.24,sx0=Math.max(0,Math.min(W-sw0,sh.lineX-sw0*0.62));
+  const cw=W*0.8,ch=cw*sh0/sw0,lim=H*0.7,k=ch>lim?lim/ch:1,cw2=cw*k,ch2=ch*k;
+  const cx=W/2,cy=H*0.56,sc=cw2/sw0;
+  ctx.translate(cx,cy);ctx.rotate(-0.025*(1-Math.min(1,t/0.6)));
+  const bw=Math.max(4,cw2*0.025);
+  ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=H*0.04;ctx.fillStyle='#f4f1ea';ctx.fillRect(-cw2/2-bw,-ch2/2-bw,cw2+bw*2,ch2+bw*3);ctx.shadowBlur=0;
+  ctx.drawImage(sh.pc,sx0*dpr,sy0*dpr,sw0*dpr,sh0*dpr,-cw2/2,-ch2/2,cw2,ch2);
+  ctx.save();ctx.beginPath();ctx.rect(-cw2/2,-ch2/2,cw2,ch2);ctx.clip();
+  const lx=-cw2/2+(sh.lineX-sx0)*sc;
+  ctx.strokeStyle='rgba(215,38,61,.9)';ctx.lineWidth=Math.max(1.5,cw2*0.004);ctx.beginPath();ctx.moveTo(lx,-ch2/2);ctx.lineTo(lx,ch2/2);ctx.stroke();
+  // scan line sweeps while judging
+  if(t<1.3){const p=(t*0.9)%1,yy=-ch2/2+ch2*p;ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(-cw2/2,yy-ch2*0.02,cw2,ch2*0.04);}
+  else{const wx=-cw2/2+(sh.wx-sx0)*sc,wy=-ch2/2+(sh.wy-sy0)*sc,r=Math.max(14,cw2*0.07),pk=Math.min(1,(t-1.3)/0.25);
+    ctx.strokeStyle='#ffd23f';ctx.lineWidth=Math.max(3,r*0.14);ctx.beginPath();ctx.arc(wx,wy-r*0.6,r*(1.6-0.6*pk),0,Math.PI*2);ctx.stroke();}
+  ctx.restore();
+  const fs=Math.max(10,ch2*0.06);ctx.fillStyle='#555';ctx.font=`700 ${fs}px "Zen Kaku Gothic New",sans-serif`;ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillText(`第${S.raceNo}レース 芝${RD}m  ゴール写真`,-cw2/2,ch2/2+bw*1.5);
+  ctx.restore();
+  const fs2=Math.min(H*0.1,W*0.07);
+  if(t<1.3)bigText('写真判定中……',W/2,H*0.11,fs2,'#fff','center');
+  else bigText(`1着 ${w+1}番 ${S.horses[w].name}`,W/2,H*0.11,fitFont(`1着 ${w+1}番 ${S.horses[w].name}`,W*0.9,fs2),'#ffd23f','center');
+}
 function drawGoal(){
   if(!goalFx)return;
-  const {W,H}=G,{t,w,photo}=goalFx,rm=RM.matches,t0=photo?1.3:0.35;
+  const {W,H}=G,{t,w,photo,shot}=goalFx,rm=RM.matches,t0=photo?(shot?2.0:1.3):0.35;
+  if(photo&&shot&&t<t0){drawPhoto(shot,t,w);
+    if(!rm){let f=t<0.18?1-t/0.18:0;if(f>0){ctx.fillStyle=`rgba(255,255,255,${0.85*f})`;ctx.fillRect(0,0,W,H);}}
+    return;}
   if(!rm){let f=t<0.18?1-t/0.18:0;if(photo)[0.35,0.7,1.0].forEach(c=>{if(t>c&&t<c+0.12)f=Math.max(f,1-(t-c)/0.12);});
     if(f>0){ctx.fillStyle=`rgba(255,255,255,${0.85*f})`;ctx.fillRect(0,0,W,H);}}
   if(photo&&t<t0){const a=Math.min(1,t/0.2);ctx.save();ctx.globalAlpha=a;const fs=Math.min(H*0.13,W*0.08);
@@ -1130,7 +1185,7 @@ function runRace(t){
     }
     while(impI<rc.ev.length&&rc.s>=rc.ev[impI].s0+0.24){const e=rc.ev[impI++];
       if(e.kind==='boost')SND.boost();else if(e.fx==='zap'||e.fx==='flash')SND.zap();else if(e.fx==='pop')SND.pop();else SND.boom();}
-    if(!goalSnd&&rc.s>=T[order[0]]){goalSnd=true;SND.goal();cut=null;mini=null;goalFx={t:0,w:order[0],photo:T[order[1]]-T[order[0]]<0.045};}
+    if(!goalSnd&&rc.s>=T[order[0]]){goalSnd=true;SND.goal();cut=null;mini=null;goalFx={t:0,w:order[0],photo:T[order[1]]-T[order[0]]<0.045};if(goalFx.photo)goalFx.shot=takePhoto(order[0],rc,T[order[0]]);}
     if(goalFx){goalFx.t+=dt;if(goalFx.photo&&goalFx.t>1.3&&!goalFx.said){goalFx.said=true;SND.cut();setCall(`写真判定の結果、1着は ${label(goalFx.w)}！`);callTimer=99;}}
     if(rc.bo&&!bo&&rc.s>=rc.sA-0.06){if(view!=='side'){view='side';camP=camT;}cut=null;bo={t:0};stage=3;SND.pyun();setCall('……！');callTimer=99;}
     if(bo&&rc.fin&&rc.s>=rc.sA)rc.fin.forEach((f,i)=>{if(f.m==='run'||f.fired)return;
@@ -1167,7 +1222,7 @@ function runRace(t){
       else if(callTimer<=0){callTimer=1;setCall(`先頭は ${label(rank[0])}、外から ${label(rank[1])}！`);}
     }else if(rc.s>0.7&&callTimer<=0){stage=1;callTimer=1.5;setCall(`先頭は ${label(rank[0])}、2番手に ${label(rank[1])}`);}
     prev=cur.slice();
-    if(rc.s<end||!goalFx||goalFx.t<(goalFx.photo?3.1:2.3))requestAnimationFrame(frame);else finish(rc,t);
+    if(rc.s<end||!goalFx||goalFx.t<(goalFx.photo?3.8:2.3))requestAnimationFrame(frame);else finish(rc,t);
   };
   requestAnimationFrame(frame);
 }
