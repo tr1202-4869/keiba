@@ -50,10 +50,13 @@ h1{margin:0;font-size:clamp(32px,6vw,50px);line-height:1.05;color:#fff}
 .ff{background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:18px;min-height:56px;min-width:150px;border:2px solid rgba(255,255,255,.55)}
 .ff[aria-pressed="true"]{background:var(--gold);color:#14161c;border-color:var(--gold)}
 .ff[hidden],.go[hidden]{display:none}
-.lenrow{display:flex;align-items:center;gap:10px;margin-top:10px;color:#cfe5d5;font-size:13px;flex-wrap:wrap}
-.lenrow[hidden]{display:none}
-.lenb{background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border:2px solid rgba(255,255,255,.5)}
-.lenb[aria-pressed="true"]{background:var(--gold);color:#14161c;border-color:var(--gold)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.modeb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:17px;min-height:58px;padding:6px 10px;border:2px solid rgba(255,255,255,.45);border-radius:12px}
+.modeb small{font-weight:400;font-size:12px;color:#cfe5d5}
+.modeb[aria-pressed="true"]{background:var(--gold);color:#14161c;border-color:var(--gold)}
+.modeb[aria-pressed="true"] small{color:#3a3320}
+.modeb:disabled{opacity:1;cursor:default}
+.modeb:disabled:not([aria-pressed="true"]){opacity:.45}
 .call::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
 .order{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:30px;color:#cfe5d5;font-size:13px}
 .order b{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;font:15px/1 "Dela Gothic One",sans-serif;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
@@ -170,6 +173,10 @@ h2{margin:0;font-size:24px;line-height:1.1}
 </div></header>
 
 <section class="stage" aria-label="レースコース"><div class="in">
+  <div class="modes" role="group" aria-label="レースのモード">
+    <button type="button" class="modeb" id="modeN" aria-pressed="true">ふつうモード<small>芝1200〜3200m</small></button>
+    <button type="button" class="modeb" id="modeL" aria-pressed="false">長いモード<small>芝4400〜4800m・約1分20秒</small></button>
+  </div>
   <div class="order" id="order" aria-label="いまの順位"></div>
   <div class="call"><span id="call" aria-live="polite">賭ける走者を選んで、スタートを押してください</span></div>
   <div class="track" id="track"><canvas id="cv" role="img" aria-label="楕円の芝コースを6人が走るレース画面"></canvas></div>
@@ -178,7 +185,6 @@ h2{margin:0;font-size:24px;line-height:1.1}
     <button type="button" class="go" id="go">スタート</button>
     <button type="button" class="ff" id="ff" aria-pressed="false" hidden>⏩ 早送り</button>
   </div>
-  <div class="lenrow" id="lenrow"><button type="button" class="lenb" id="lenb" aria-pressed="false">長いモード：オフ</button><span id="lennote">オンにすると1レース約1分20秒の長距離戦になります</span></div>
   <div class="result" id="result" hidden></div>
 </div></section>
 
@@ -218,7 +224,7 @@ h2{margin:0;font-size:24px;line-height:1.1}
     <h2 style="font-size:20px">遊び方</h2>
     <ol>
       <li>出走表の上で券種を選びます。単勝・複勝は「＋」で買います。馬連・馬単・ワイド・3連複・3連単は、走者の「選ぶ」をタップして組み合わせを作り、「買う」を押します。馬単と3連単は1着から順にタップします。「ボックス」にすると、選んだ人の組み合わせを全部まとめて買えます。「人気順で選ぶ」「おまかせ」でも選べます。6人立てなので、複勝は2着まで、ワイドは3着までに入れば当たりです。何枚でも、何種類でも買えます。</li>
-      <li>レース画面のすぐ下の「スタート」でレースが始まります。距離はレースごとに芝1200m〜3200m（約0.6〜1.6周）で変わります。レース中は「⏩ 早送り」で3倍速にできます。スタートの下の「長いモード」をオンにすると、走る速さはそのままで芝4400m〜4800m（2周以上）の長距離戦になり、1レースが約1分20秒かかります（技や逆転技も多めに出ます）。レースは横からのカメラで先頭集団を追い、右上の小さなコース図に全員の位置が顔アイコンで出ます。画面の外にいる後ろの走者は、左上の丸い小窓に先頭との差と一緒に映ります。最後の直線はスローになるので、競り合いをじっくり見てください。ときどき「ピュン」という音とともに画面が暗転し、超スローの競り合いになります。超スローの間は人間大砲・ワープ・超加速ターボなどの「逆転技」が飛び出すので、後ろの走者でも1着になれます。まれに暗転が「プチュン」と音もなく来ます（約4レースに1回）。そのあと「激アツ！！」が出るか、スポットライトで踊った人がそのまま1着になれば、そのレースの払い戻しは2倍です。ただし踊った人が転んだら「ガセ」で、その人は最下位になります。スポットライトの踊りは、走者の名前の下の「踊りを入れる」から画像や動画（GeminiやVeoで作った踊りの動画など）を選ぶと差し替えられ、「踊りを見る」でいつでも確かめられます。逆転技はレースの途中でも、後ろを走る人がときどき出します。たまにゴール前が砂埃で見えなくなり、そのあと「リプレイ検証」のスロー再生で着順が分かります。音は右上のボタンで消せます。レース中は走者がランダムに必殺技や妨害技を出し、当たった人は目を回して少し遅れます（技の出方もオッズに含めてあります）。1着の走者に賭けていれば「賭けた枚数 × オッズ」のチップが戻ります。</li>
+      <li>レース画面のすぐ下の「スタート」でレースが始まります。ふつうモードの距離はレースごとに芝1200m〜3200m（約0.6〜1.6周）で変わります。レース中は「⏩ 早送り」で3倍速にできます。いちばん上の「ふつうモード」「長いモード」でモードを選べます。長いモードは走る速さはそのままで芝4400m〜4800m（2周以上）の長距離戦になり、1レースが約1分20秒かかります（技や逆転技も多めに出ます）。レースは横からのカメラで先頭集団を追い、右上の小さなコース図に全員の位置が顔アイコンで出ます。画面の外にいる後ろの走者は、左上の丸い小窓に先頭との差と一緒に映ります。最後の直線はスローになるので、競り合いをじっくり見てください。ときどき「ピュン」という音とともに画面が暗転し、超スローの競り合いになります。超スローの間は人間大砲・ワープ・超加速ターボなどの「逆転技」が飛び出すので、後ろの走者でも1着になれます。まれに暗転が「プチュン」と音もなく来ます（約4レースに1回）。真っ暗な中からスポットライトが当たって1人が踊り出し、「激アツ！！」が出ればその人がそのまま1着です。踊った人が転んだら「ガセ」で、その人は最下位になります。スポットライトの踊りは、走者の名前の下の「踊りを入れる」から画像や動画（GeminiやVeoで作った踊りの動画など）を選ぶと差し替えられ、「踊りを見る」でいつでも確かめられます。逆転技はレースの途中でも、後ろを走る人がときどき出します。ゴールのあと、ときどき審判が笛を鳴らして「フライング！」と止めに入り、先頭でゴールした人が失格になります（約10レースに1回）。そのときは着順が1つずつ繰り上がり、失格した人を入れた馬券ははずれです。たまにゴール前が砂埃で見えなくなり、そのあと「リプレイ検証」のスロー再生で着順が分かります。音は右上のボタンで消せます。レース中は走者がランダムに必殺技や妨害技を出し、当たった人は目を回して少し遅れます（技の出方もオッズに含めてあります）。1着の走者に賭けていれば「賭けた枚数 × オッズ」のチップが戻ります。</li>
       <li>走者の絵をタップすると、自分の端末の画像に差し替えられます（画像のドラッグでも入ります）。「走り出し・全力疾走・ゴール」の3コマが横に並んだ画像を入れると、自動で切り分けて走らせます。画像はこのブラウザの中だけで使い、どこにも送りません。名前の欄は自由に書きかえられます。</li>
     </ol>
   </section>
@@ -250,7 +256,8 @@ function showMsg(t){$('msg').textContent=t||'';}
 
 /* EFX: speed of cut-ins, blackout, judging and podium (1 = old speed) */
 /* プチュン演出が出る確率（全レースのうち）: rb=すぐ激アツ, win=スポットライトの人がそのまま1着, gase=踊って転んで最下位 */
-const PC_RATE={rb:0.075,win:0.075,gase:0.10};   /* 全レースの約25%（暗転レース40%の中で選ぶ） */
+const PC_RATE={win:0.15,gase:0.10};   /* 全レースの約25%（暗転レース40%の中で選ぶ）。win=激アツ（踊った人がそのまま1着）、gase=転んで最下位 */
+const DQ_RATE=0.22;   /* 暗転も砂埃もないレースのうちフライング失格が出る割合（全レースの約10%） */
 const BO_RATE=0.4,DUST_RATE=0.25,EFX=0.7,PACE=0.72;   /* PACE: running tempo (1 = old) */let probs=[],odds=[],pop=[],tickets=[],step=50,phase='bet';
 // 券種（6人立て：複勝は2着まで、ワイドは3着まで）。払い戻し率は実際の競馬に近い値
 const TT=[
@@ -921,15 +928,70 @@ function drawDustGoal(t,w){
 function drawGoal(){
   if(!goalFx)return;
   if(goalFx.dust)return drawDustGoal(goalFx.t,goalFx.w);
-  const {W,H}=G,{t,w,photo,shot}=goalFx,rm=RM.matches,t0=photo?(shot?2.0:1.3):0.7;
+  const {W,H}=G,{t,w,photo,shot}=goalFx,rm=RM.matches,t0=goalFx.dq?DQT:photo?(shot?2.0:1.3):0.7;
   if(photo&&shot&&t<t0){drawPhoto(shot,t,w);
     if(!rm){let f=t<0.18?1-t/0.18:0;if(f>0){ctx.fillStyle=`rgba(255,255,255,${0.85*f})`;ctx.fillRect(0,0,W,H);}}
     return;}
   if(!rm){let f=t<0.18?1-t/0.18:0;if(photo)[0.35,0.7,1.0].forEach(c=>{if(t>c&&t<c+0.12)f=Math.max(f,1-(t-c)/0.12);});
     if(f>0){ctx.fillStyle=`rgba(255,255,255,${0.85*f})`;ctx.fillRect(0,0,W,H);}}
+  if(goalFx.dq&&t<t0){drawDQ(t);return;}
   if(photo&&t<t0){const a=Math.min(1,t/0.2);ctx.save();ctx.globalAlpha=a;const fs=Math.min(H*0.13,W*0.08);
     ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,H*0.38,W,H*0.24);bigText('写真判定中……',W/2,H*0.5,fs,'#fff','center');ctx.restore();return;}
   drawPodium(t-t0,rm);
+}
+/* ---------- フライング失格: the referee whistles, the first one over the line is disqualified ---------- */
+const DQT=4.4,DQ={wh:0.9,dec:1.9,up:3.1};
+function drawRef(x,yb,h,t,point){
+  const hr=h*0.085,hy=yb-h+hr,tw=h*0.27,ty=yb-h*0.8,tb=yb-h*0.4;
+  ctx.save();ctx.lineCap='round';
+  // legs
+  ctx.strokeStyle='#1b1d22';ctx.lineWidth=h*0.07;ctx.beginPath();ctx.moveTo(x-tw*0.22,tb);ctx.lineTo(x-tw*0.28,yb-h*0.02);ctx.moveTo(x+tw*0.22,tb);ctx.lineTo(x+tw*0.3,yb-h*0.02);ctx.stroke();
+  // arm pointing at the runner (left), with a waving red flag
+  const sx=x-tw*0.42,sy=ty+h*0.05,ax=x-h*0.42,ay=yb-h*0.95+Math.sin(t*10)*h*0.02;
+  ctx.strokeStyle='#1b1d22';ctx.lineWidth=h*0.06;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ax,ay);ctx.stroke();
+  if(point){const fw=h*0.2,fh=h*0.13,wv=Math.sin(t*14)*fh*0.25;ctx.strokeStyle='#8a6a3a';ctx.lineWidth=h*0.015;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax,ay-h*0.22);ctx.stroke();
+    ctx.fillStyle='#e01e37';ctx.beginPath();ctx.moveTo(ax,ay-h*0.22);ctx.quadraticCurveTo(ax-fw/2,ay-h*0.22+wv,ax-fw,ay-h*0.22);ctx.lineTo(ax-fw,ay-h*0.22+fh);ctx.quadraticCurveTo(ax-fw/2,ay-h*0.22+fh+wv,ax,ay-h*0.22+fh);ctx.closePath();ctx.fill();}
+  // other arm holds the whistle
+  ctx.beginPath();ctx.moveTo(x+tw*0.42,sy);ctx.lineTo(x+tw*0.5,ty+h*0.2);ctx.lineTo(x+hr*0.6,hy+hr*0.7);ctx.stroke();
+  // striped shirt
+  ctx.save();rr(x-tw/2,ty,tw,tb-ty,tw*0.18);ctx.clip();ctx.fillStyle='#fff';ctx.fillRect(x-tw/2,ty,tw,tb-ty);ctx.fillStyle='#1b1d22';
+  for(let k=0;k<7;k++)if(k%2)ctx.fillRect(x-tw/2+k*tw/7,ty,tw/7,tb-ty);ctx.restore();
+  ctx.lineWidth=Math.max(1.5,h*0.008);ctx.strokeStyle='#1b1d22';rr(x-tw/2,ty,tw,tb-ty,tw*0.18);ctx.stroke();
+  // head, cap, whistle
+  ctx.fillStyle='#f2c9a0';ctx.beginPath();ctx.arc(x,hy,hr,0,7);ctx.fill();
+  ctx.fillStyle='#1b1d22';ctx.beginPath();ctx.arc(x,hy-hr*0.15,hr*1.02,Math.PI,0);ctx.fill();ctx.fillRect(x-hr*1.5,hy-hr*0.25,hr*1.1,hr*0.22);
+  ctx.fillStyle='#1b1d22';ctx.beginPath();ctx.arc(x-hr*0.4,hy-hr*0.1,hr*0.12,0,7);ctx.fill();
+  ctx.fillStyle='#c7ccd4';ctx.beginPath();ctx.ellipse(x-hr*0.25,hy+hr*0.55,hr*0.45,hr*0.22,0,0,7);ctx.fill();
+  ctx.restore();
+}
+function drawDQ(t){
+  if(!race||t<DQ.wh-0.15)return;
+  const {W,H}=G,i=race.dq,w1=race.order[0],k=Math.min(1,(t-DQ.wh+0.15)/0.25);
+  ctx.save();ctx.fillStyle=`rgba(10,10,16,${0.66*k})`;ctx.fillRect(0,0,W,H);
+  if(t<DQ.up){const fl=0.5+0.5*Math.sin(t*18),b=Math.max(4,H*0.02);ctx.strokeStyle=`rgba(230,30,50,${0.9*fl*k})`;ctx.lineWidth=b;ctx.strokeRect(b/2,b/2,W-b,H-b);}
+  // the runner who crossed first
+  const px=W*0.3,pk=easeOut((t-DQ.wh-0.1)/0.3);
+  if(pk>0){ctx.save();ctx.globalAlpha=pk*(t>=DQ.dec?0.55:1);cutPortrait(i,px,H*0.95,H*0.6,false);ctx.restore();
+    const fs=Math.max(12,Math.min(H*0.06,W*0.045)),nm=`${i+1}番 ${S.horses[i].name}`;bigText(nm,px,H*0.3,fitFont(nm,W*0.45,fs),'#fff','center');}
+  // the referee runs in from the right
+  const rk=easeOut((t-DQ.wh+0.15)/0.45),run=rk<1?Math.abs(Math.sin(t*16))*H*0.02:0;
+  drawRef(W*(1.3-0.56*rk),H*0.97-run,H*0.72,t,t>=DQ.dec-0.3);
+  // "ピピーッ！"
+  if(t>=DQ.wh&&t<DQ.dec){const bx=W*0.74,by=H*0.17,fs=Math.min(H*0.1,W*0.07),sc=1+0.15*Math.max(0,1-(t-DQ.wh)/0.15);
+    ctx.save();ctx.translate(bx,by);ctx.scale(sc,sc);ctx.font=`900 ${fs}px "Dela Gothic One",sans-serif`;const tw=ctx.measureText('ピピーッ！').width;
+    rr(-tw/2-fs*0.4,-fs*0.75,tw+fs*0.8,fs*1.5,fs*0.5);ctx.fillStyle='#fff';ctx.fill();ctx.beginPath();ctx.moveTo(-fs*0.2,fs*0.7);ctx.lineTo(fs*0.4,fs*1.3);ctx.lineTo(fs*0.5,fs*0.7);ctx.fill();
+    bigText('ピピーッ！',0,0,fs,'#e01e37','center');ctx.restore();}
+  // フライング！ and the 失格 stamp
+  if(t>=DQ.dec){const u=t-DQ.dec,fs=Math.min(H*0.15,W*0.1)*(1+0.3*Math.max(0,1-u/0.2));
+    ctx.save();ctx.translate(W*0.42,H*0.13);ctx.rotate(-0.04);bigText('フライング！',0,0,fs,'#ffd23f','center');ctx.restore();
+    const sc=1+1.2*Math.max(0,1-u/0.18),sf=Math.min(H*0.16,W*0.11);ctx.save();ctx.translate(px,H*0.62);ctx.rotate(-0.22);ctx.scale(sc,sc);ctx.globalAlpha=Math.min(1,u/0.12);
+    ctx.font=`900 ${sf}px "Dela Gothic One",sans-serif`;const sw=ctx.measureText('失格').width;ctx.lineWidth=Math.max(3,sf*0.08);ctx.strokeStyle='#e01e37';rr(-sw/2-sf*0.25,-sf*0.7,sw+sf*0.5,sf*1.4,sf*0.15);ctx.stroke();
+    ctx.fillStyle='#e01e37';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('失格',0,0);ctx.restore();}
+  // everyone moves up
+  if(t>=DQ.up){const u=t-DQ.up,a=Math.min(1,u/0.2),txt=`繰り上がって1着は ${w1+1}番 ${S.horses[w1].name}！`,fs=fitFont(txt,W*0.84,Math.min(H*0.085,W*0.058));
+    ctx.save();ctx.globalAlpha=a;rr(W*0.06,H*0.78,W*0.88,fs*1.7,fs*0.4);ctx.fillStyle='rgba(20,22,28,.92)';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#ffd23f';ctx.stroke();
+    bigText(txt,W/2,H*0.78+fs*0.85,fs,'#ffd23f','center');ctx.restore();}
+  ctx.restore();
 }
 // the podium: top three stand on their steps, showing their goal picture (3rd panel) for the first time
 function podiumFig(i,cx,yb,hMax,wMax){
@@ -1187,7 +1249,7 @@ function refresh(){
   const best=t?bestPay():0;
   $('best').textContent=t?`当たれば最大 ${fmt(best)} 枚もどります`:`芝${RD}m・約${(RD/2000).toFixed(1)}周のレースです`;
   $('go').textContent=t?'スタート':'賭けずにレースを見る';
-  $('lenrow').hidden=phase==='running';$('lenb').disabled=lock;$('lenb').setAttribute('aria-pressed',String(isLong()));$('lenb').textContent=isLong()?'長いモード：オン':'長いモード：オフ';$('lennote').textContent=isLong()?'1レース約1分20秒の長距離戦です':'オンにすると1レース約1分20秒の長距離戦になります';
+  $('modeN').disabled=$('modeL').disabled=phase!=='bet';$('modeN').setAttribute('aria-pressed',String(!isLong()));$('modeL').setAttribute('aria-pressed',String(isLong()));
   $('go').disabled=lock;$('go').hidden=phase==='running';$('ff').hidden=phase!=='running';$('clear').disabled=lock||!t;$('reroll').disabled=lock;$('reset2').disabled=lock;
   document.querySelectorAll('[data-plus],[data-minus],[data-pick],[data-tt],.row input,.combo .tools button').forEach(el=>el.disabled=lock);
   refreshCombo();refreshTix();
@@ -1360,8 +1422,9 @@ $('go').onclick=()=>{
 };
 let FF=false;
 $('ff').onclick=()=>{FF=!FF;$('ff').setAttribute('aria-pressed',String(FF));};
-$('lenb').onclick=()=>{if(phase!=='bet')return;S.long=!isLong();save();pickDist();layout();refresh();draw();
-  setCall(`${isLong()?'長いモードにしました。':'ふつうのレースに戻しました。'}芝${RD}m（約${(RD/2000).toFixed(1)}周）。賭ける走者を選んで、スタートを押してください`);};
+function setMode(lg){if(phase!=='bet'||isLong()===lg)return;S.long=lg;save();pickDist();layout();refresh();draw();
+  setCall(`${lg?'長いモード':'ふつうモード'}にしました。芝${RD}m（約${(RD/2000).toFixed(1)}周）。賭ける走者を選んで、スタートを押してください`);}
+$('modeN').onclick=()=>setMode(false);$('modeL').onclick=()=>setMode(true);
 function makeRace(){
   const bo=Math.random()<BO_RATE;
   const order=pickOrder(bo?probs.map(p=>0.5*p+0.5/N):probs),T=Array(N),K=[],L=[],PH=[];
@@ -1373,8 +1436,12 @@ function makeRace(){
   const rc={order,T,Tb:T.slice(),K,L,PH,fx:[...Array(N)].map(()=>[]),ev:[],s:0,scale:1,long:isLong(),bo,dust:!bo&&Math.random()<DUST_RATE};
   // プチュン: a rare kind of blackout race. it is picked after the result is drawn and never changes it,
   // so the spotlight lands on the real winner (win) or the real last place (gase)
-  rc.pc=false;if(bo){let r=Math.random()*BO_RATE;for(const k of ['rb','win','gase']){if(r<PC_RATE[k]){rc.pc=k;break;}r-=PC_RATE[k];}}
+  rc.pc=false;if(bo){let r=Math.random()*BO_RATE;for(const k of ['win','gase']){if(r<PC_RATE[k]){rc.pc=k;break;}r-=PC_RATE[k];}}
   rc.pcI=rc.pc==='win'?order[0]:rc.pc==='gase'?order[N-1]:-1;if(rc.pcI>=0)prepDance(rc.pcI);
+  // フライング失格: the runner drawn LAST crosses the line first, then is disqualified, so everyone moves up into the real order
+  rc.dq=(!bo&&!rc.dust&&Math.random()<DQ_RATE)?order[N-1]:-1;
+  if(rc.dq>=0)rc.T[rc.dq]=rc.T[order[0]]-R(0.05,0.09);
+  rc.w0=rc.dq>=0?rc.dq:order[0];   /* the one who crosses the line first */
   if(bo){
     rc.T[order[1]]=rc.T[order[0]]+R(0.008,0.03);
     for(let r=2;r<N;r++)if(rc.T[order[r]]<rc.T[order[r-1]]+0.01)rc.T[order[r]]=rc.T[order[r-1]]+R(0.02,0.06);
@@ -1413,6 +1480,8 @@ const SND={
   spot(){noise(0.12,0.5,'lowpass',3000,400);tone('sawtooth',55,55,0.9,0.05,0.05);[659,784,880,784,659,784].forEach((f,k)=>tone('square',f,f,0.1,0.05,0.35+k*0.16));},
   fall(){[392,370,349,262].forEach((f,k)=>tone('sawtooth',f,f*0.97,k<3?0.22:0.6,0.08,k*0.24));noise(0.3,0.35,'lowpass',900,120,0.95);},
   premium(){[392,523,659,784,1047,1319,1568].forEach((f,k)=>tone('triangle',f,f*1.01,0.22,0.16,k*0.07));tone('sine',2093,2093,0.9,0.08,0.5);noise(0.6,0.12,'highpass',4000,9000,0.45);},
+  whistle(){tone('square',2950,2950,0.11,0.06);tone('square',2950,3150,0.5,0.07,0.16);tone('sine',2950,3000,0.5,0.05,0.16);},
+  buzz(){tone('sawtooth',190,180,0.55,0.12);tone('square',95,90,0.55,0.06);},
   goal(){[523,659,784,1047].forEach((f,k)=>tone('triangle',f,f,0.18,0.15,k*0.11));}
 };
 /* ---------- skills ---------- */
@@ -1551,8 +1620,8 @@ function drawGims(g){
 }
 const MOVES={cannon:'人間大砲！',warp:'ワープ装置！',jet:'超加速ターボ！'};
 /* プチュン timeline: black and silent, (spotlight dance), rainbow or fall, fade back to the race */
-const PCK={rb:{hit:1.5,out:3.4,end:3.8},win:{spot:1.5,hit:4.1,out:5.9,end:6.3},gase:{spot:1.5,fall:4.1,out:5.7,end:6.1}};
-const pcBonus=k=>k==='rb'||k==='win';
+const PCK={win:{spot:1.5,hit:4.1,out:5.9,end:6.3},gase:{spot:1.5,fall:4.1,out:5.7,end:6.1}};
+const pcHot=k=>k==='win';   /* 激アツ = スポットライトで踊った人がそのまま勝つ（払い戻しは変わらない） */
 /* ---------- dance (spotlight) ----------
    Priority: a dance file put in from the list > dance/d{n}.mp4 (or .png/.webp/.jpg) next to index.html > the built-in dance */
 const DANCE={},DANCE_TRIED={};
@@ -1665,16 +1734,16 @@ function drawPuchun(){
     ctx.save();ctx.translate(cx,cy-H*0.08);ctx.rotate(-0.06+0.02*Math.sin(u*9));
     const tg=ctx.createLinearGradient(-fs*2,0,fs*2,0);for(let k=0;k<=6;k++)tg.addColorStop(k/6,`hsl(${(k*60+u*300)%360},100%,55%)`);
     bigText('激アツ！！',0,0,fs,tg,'center');ctx.restore();
-    const fs2=fitFont('当たれば払い戻し2倍！',W*0.8,Math.min(H*0.09,W*0.06));
+    const hotT=i>=0?`${i+1}番 ${S.horses[i].name}、このまま1着！`:'このまま1着！',fs2=fitFont(hotT,W*0.8,Math.min(H*0.09,W*0.06));
     rr(cx-W*0.42,cy+H*0.12,W*0.84,fs2*1.6,fs2*0.4);ctx.fillStyle='rgba(20,22,28,.88)';ctx.fill();
-    bigText('当たれば払い戻し2倍！',cx,cy+H*0.12+fs2*0.8,fs2,'#ffd23f','center');
+    bigText(hotT,cx,cy+H*0.12+fs2*0.8,fs2,'#ffd23f','center');
     ctx.restore();
   }
   // after the reveal: a rainbow frame stays on for the rest of the race
-  if(pcBonus(bo.pc)&&t>=rev&&phase==='running'){const u=t-rev,b=Math.max(4,H*0.018);ctx.save();ctx.globalAlpha=t<D.end?0.6:1;
+  if(pcHot(bo.pc)&&t>=rev&&phase==='running'){const u=t-rev,b=Math.max(4,H*0.018);ctx.save();ctx.globalAlpha=t<D.end?0.6:1;
     const fg=ctx.createLinearGradient(0,0,W,H);for(let k=0;k<=6;k++)fg.addColorStop(k/6,`hsl(${(k*60+bobT*120)%360},100%,55%)`);
     ctx.strokeStyle=fg;ctx.lineWidth=b;ctx.strokeRect(b/2,b/2,W-b,H-b);
-    if(t>=D.end){const fs=Math.max(11,H*0.04),txt='激アツ 払い戻し2倍';ctx.font=`700 ${fs}px "Zen Kaku Gothic New",sans-serif`;const w=ctx.measureText(txt).width;
+    if(t>=D.end){const fs=Math.max(11,H*0.04),txt=`激アツ ${i+1}番`;ctx.font=`700 ${fs}px "Zen Kaku Gothic New",sans-serif`;const w=ctx.measureText(txt).width;
       rr(W-w-fs*1.6-b,H-fs*2.2-b,w+fs*1.2,fs*1.6,fs*0.4);ctx.fillStyle=fg;ctx.fill();ctx.fillStyle='#14161c';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(txt,W-w-fs-b,H-fs*1.4-b);}
     ctx.restore();}
 }
@@ -1738,9 +1807,9 @@ function runRace(t){
     let target=slow?0.28*0.88:hold*PACE*lkF*Math.pow(G.D0/vOf(pm),0.4);
     if(bo&&bo.pc&&bo.pt<PCK[bo.pc].end){const p0=bo.pt,D=PCK[bo.pc],cr=(x)=>x!=null&&p0<x&&bo.pt>=x;bo.pt+=dt*EFX;
       if(cr(D.spot)){pcMute=false;SND.spot();danceStart(rc.pcI);setCall(`スポットライト！ ${label(rc.pcI)}が踊り出した！ 勝ち確か……！？`);callTimer=99;}
-      if(cr(D.hit)){pcMute=false;SND.premium();flash=1;setCall(D.spot!=null?`本物だ！ ${label(rc.pcI)}に激アツ！ 当たれば払い戻し2倍！`:'激アツ！ プチュン演出が出た！ 当たれば払い戻し2倍！');callTimer=99;}
+      if(cr(D.hit)){pcMute=false;SND.premium();flash=1;setCall(`本物だ！ 激アツ！ ${label(rc.pcI)}がこのまま1着だ！`);callTimer=99;}
       if(cr(D.fall)){SND.fall();setCall(`……と見せかけて${label(rc.pcI)}が転んだ！ ガセでした！`);callTimer=99;}
-      if(bo.pt>=D.end){danceStop(rc.pcI);bo.t=0.9;bo.said=true;setCall(pcBonus(bo.pc)?'激アツの超スロー！ ここから何が起きる……！':'気を取り直して超スロー！ ここから何が起きる……！');}
+      if(bo.pt>=D.end){danceStop(rc.pcI);bo.t=0.9;bo.said=true;setCall(pcHot(bo.pc)?`激アツの超スロー！ ${label(rc.pcI)}が逃げ切るか……！`:'気を取り直して超スロー！ ここから何が起きる……！');}
       target=0;rc.scale=Math.min(rc.scale,0.02);}
     else if(bo){bo.t+=dt*EFX;
       if(bo.t<0.75){target=0.0;rc.scale=Math.min(rc.scale,0.02);}
@@ -1761,11 +1830,15 @@ function runRace(t){
     }
     while(impI<rc.ev.length&&rc.s>=rc.ev[impI].s0+0.24){const e=rc.ev[impI++];
       if(e.kind==='mv'){if(e.m==='cannon')SND.boom();else if(e.m==='warp')SND.zap();else SND.boost();}else if(e.kind==='gim'){if(e.g==='cannon')SND.boom();else SND.pop();}else if(e.kind==='boost')SND.boost();else if(e.fx==='zap'||e.fx==='flash')SND.zap();else if(e.fx==='pop')SND.pop();else SND.boom();}
-    if(!goalSnd&&rc.s>=T[order[0]]){goalSnd=true;SND.goal();cut=null;mini=null;goalFx={t:0,w:order[0],dust:!!rc.dust,photo:!rc.dust&&T[order[1]]-T[order[0]]<0.045};if(goalFx.photo)goalFx.shot=takePhoto(order[0],rc,T[order[0]]);}
+    if(!goalSnd&&rc.s>=T[rc.w0]){goalSnd=true;SND.goal();cut=null;mini=null;goalFx={t:0,w:rc.w0,dust:!!rc.dust,dq:rc.dq>=0,photo:!rc.dust&&rc.dq<0&&T[order[1]]-T[order[0]]<0.045};if(goalFx.photo)goalFx.shot=takePhoto(order[0],rc,T[order[0]]);}
     if(goalFx&&goalFx.dust){const pt0=goalFx.t;goalFx.t+=dt*EFX;const t=goalFx.t;
       if(pt0<RP.a&&t>=RP.a){SND.rewind();setCall('リプレイで検証します！');callTimer=99;}
       if(pt0<RP.c&&t>=RP.c){SND.cut();setCall(`リプレイ検証の結果、1着は ${label(goalFx.w)}！`);callTimer=99;}}
-    else if(goalFx){goalFx.t+=dt*EFX;if(goalFx.photo&&goalFx.t>1.3&&!goalFx.said){goalFx.said=true;SND.cut();setCall(`写真判定の結果、1着は ${label(goalFx.w)}！`);callTimer=99;}}
+    else if(goalFx){const q0=goalFx.t;goalFx.t+=dt*EFX;if(goalFx.dq){const q1=goalFx.t,cq=x=>q0<x&&q1>=x;
+      if(cq(DQ.wh)){SND.whistle();setCall('ピピーッ！ 審判が走ってきた！');callTimer=99;}
+      if(cq(DQ.dec)){SND.buzz();setCall(`${label(rc.dq)}、フライング！ 失格です！`);callTimer=99;}
+      if(cq(DQ.up)){SND.cut();setCall(`繰り上がって1着は ${label(order[0])}！`);callTimer=99;}}
+      if(goalFx.photo&&goalFx.t>1.3&&!goalFx.said){goalFx.said=true;SND.cut();setCall(`写真判定の結果、1着は ${label(goalFx.w)}！`);callTimer=99;}}
     if(rc.bo&&!bo&&rc.s>=rc.sA-0.06){if(view!=='side'){view='side';camP=camT;}cut=null;mini=null;bo={t:0,pc:rc.pc,pt:0};stage=3;
       if(bo.pc){pcMute=true;setCall('　');}else SND.pyun();if(!bo.pc)setCall('……！');callTimer=99;}
     if(bo&&rc.fin&&rc.s>=rc.sA)rc.fin.forEach((f,i)=>{if(f.m==='run'||f.fired)return;
@@ -1774,7 +1847,7 @@ function runRace(t){
       if(f.m==='cannon')SND.boom();else if(f.m==='warp')SND.zap();else SND.boost();
       setCall(f.m==='cannon'?`${label(i)}、人間大砲で空を飛んだ！`:f.m==='warp'?`${label(i)}、ワープ装置で一気に前へ！`:`${label(i)}、超加速ターボで猛追！`);});
     if(bo&&bo.t>0.75&&!bo.said){bo.said=true;setCall('超スロー！ ここから何が起きる……！');callTimer=99;}
-    if(view==='side'&&!rc.bo&&!rc.dust&&ultI<0&&!cut&&cur[order[0]]>0.94&&cur[order[0]]<1){ultI=order[0];SND.cut();startCut('ult',ultI);setCall(`${label(ultI)}、最終奥義「ラストスパート・フルパワー」！`);callTimer=1.5;}
+    if(view==='side'&&!rc.bo&&!rc.dust&&ultI<0&&!cut&&cur[rc.w0]>0.94&&cur[rc.w0]<1){ultI=rc.w0;SND.cut();startCut('ult',ultI);setCall(`${label(ultI)}、最終奥義「ラストスパート・フルパワー」！`);callTimer=1.5;}
     if(!cut&&lp<0.85){
       if(stage<2&&lp>STRAIGHT()){startCut('straight',rank[0]);cutGap=1.2;SND.cut();}
       else if(lead>=0&&rank[0]!==lead&&lp>0.5&&cutGap<=0&&!mini&&leadCuts<2){startCut('lead',rank[0],lead);cutGap=2.5;leadCuts++;SND.cut();}
@@ -1794,8 +1867,8 @@ function runRace(t){
         const rk=[...Array(N).keys()].sort((a,b)=>cur[b]-cur[a]);camP=Math.min(1.0,(cur[rk[0]]+cur[rk[1]]+cur[rk[2]])/3)+0.004;spanZ=0.85;}}
     draw();if(dust&&!(goalFx&&goalFx.t>=RP.c))hideOrder();else showOrder(rank);
     callTimer-=dt;
-    if(rc.s>=T[order[0]]){
-      if(stage<4){stage=4;setCall(rc.dust?'ゴール！ ……砂埃で何も見えません！':T[order[1]]-T[order[0]]<0.045?'ゴール！ 写真判定です……':`ゴール！ 1着は ${label(order[0])}！`);}
+    if(rc.s>=T[rc.w0]){
+      if(stage<4){stage=4;setCall(rc.dust?'ゴール！ ……砂埃で何も見えません！':rc.dq>=0?`ゴール！ 1着は ${label(rc.dq)}！ ……ん？`:T[order[1]]-T[order[0]]<0.045?'ゴール！ 写真判定です……':`ゴール！ 1着は ${label(order[0])}！`);}
     }else if(dust){
     }else if(lp>0.85){
       if(stage<3||callTimer<=0){stage=3;callTimer=0.7;
@@ -1807,7 +1880,7 @@ function runRace(t){
       else if(callTimer<=0){callTimer=1;setCall(`先頭は ${label(rank[0])}、外から ${label(rank[1])}！`);}
     }else if(rc.s>0.7&&callTimer<=0){stage=1;callTimer=1.5;setCall(`先頭は ${label(rank[0])}、2番手に ${label(rank[1])}`);}
     prev=cur.slice();
-    if(rc.s<end||!goalFx||goalFx.t<(goalFx.dust?RP.d+2.7:goalFx.photo?4.6:3.4))requestAnimationFrame(frame);else finish(rc,t);
+    if(rc.s<end||!goalFx||goalFx.t<(goalFx.dust?RP.d+2.7:goalFx.dq?DQT+2.7:goalFx.photo?4.6:3.4))requestAnimationFrame(frame);else finish(rc,t);
   };
   requestAnimationFrame(frame);
 }
@@ -1820,22 +1893,23 @@ function showOrder(rank){
 function gapText(g){return g<0.03?'ハナ差':g<0.06?'アタマ差':g<0.09?'クビ差':g<0.14?'1/2馬身差':g<0.24?'1馬身差':'2馬身以上の差';}
 function finish(rc,t){
   const {order,T}=rc,w=order[0],o3=order.slice(0,3);
-  const mul=pcBonus(rc.pc)?2:1,won=paidTix.map(tk=>({tk,p:tPay(tk,o3)*mul})).filter(x=>x.p>0),pay=won.reduce((a,x)=>a+x.p,0);
+  const won=paidTix.map(tk=>({tk,p:tPay(tk,o3)})).filter(x=>x.p>0),pay=won.reduce((a,x)=>a+x.p,0);
   S.chips+=pay;
   S.history.unshift({no:S.raceNo,num:w+1,name:S.horses[w].name,bet:t,pay});
   S.history=S.history.slice(0,8);
   save();
   phase='done';
   lastOrder='';showOrder(order);$('order').querySelector('i').textContent='着順';
-  setCall(`1着は ${label(w)}！ 2着と${gapText(T[order[1]]-T[w])}`);
+  setCall(rc.dq>=0?`${label(rc.dq)}はフライングで失格。繰り上がって1着は ${label(w)}！`:`1着は ${label(w)}！ 2着と${gapText(T[order[1]]-T[w])}`);
   const top=order.slice(0,3).map((h,k)=>`<li><span class="pl">${k+1}着</span>${pic(h,true,k?1:2)}<span><b>${esc(S.horses[h].name)}</b><br><small>${odds[h].toFixed(1)}倍・${pop[h]}番人気${k?'・'+gapText(T[h]-T[order[k-1]]):''}</small></span></li>`).join('');
-  const pcTxt=pcBonus(rc.pc)?`<p class="pay" style="background:linear-gradient(90deg,#ff4d6d,#ffd23f,#3ddc97,#3a86ff,#b15cff);color:#14161c">プチュン激アツ！ このレースは払い戻し<b>2倍</b>${pay>0?'でした':'（今回ははずれ）'}</p>`:'';
+  const pcTxt=pcHot(rc.pc)?`<p class="pay" style="background:linear-gradient(90deg,#ff4d6d,#ffd23f,#3ddc97,#3a86ff,#b15cff);color:#14161c">プチュン激アツ！ スポットライトで踊った ${label(rc.pcI)} がそのまま1着でした</p>`:rc.pc==='gase'?`<p class="pay miss">プチュンはガセ。踊った ${label(rc.pcI)} は転んで最下位でした</p>`:'';
+  const dqTxt=rc.dq>=0?`<p class="pay miss">${label(rc.dq)}はフライングで失格になり、最下位あつかいです。着順は1つずつ繰り上がり、${rc.dq+1}番を入れた馬券ははずれになります</p>`:'';
   const payTxt=!t?`<p class="pay miss">今回は見学でした</p>`:pay>0?`<p class="pay">当たり！ <b>${fmt(pay)}</b> 枚もどりました（買ったのは${fmt(t)}枚）</p>`:`<p class="pay miss">はずれ… <b>${fmt(t)}</b> 枚へりました</p>`;
   const wins=won.length?`<ul class="wins">${won.map(x=>`<li>${TTB[x.tk.t].name} ${tLabel(x.tk)}（1点 ${fmt(x.tk.amt)}枚）→ <b>${fmt(x.p)}枚</b></li>`).join('')}</ul>`:'';
   const [a,b,c]=o3,hitT=new Set(won.map(x=>x.tk.t));
   const rows=[['tan',[[a]]],['fuku',[[a],[b]]],['umaren',[[a,b].sort((x,y)=>x-y)]],['umatan',[[a,b]]],['wide',[[a,b],[a,c],[b,c]].map(p=>p.sort((x,y)=>x-y))],['trio',[[a,b,c].sort((x,y)=>x-y)]],['tri',[[a,b,c]]]];
   const payt=`<table class="payt"><caption class="sr">券種ごとの払い戻し</caption>${rows.map(([tt,cs])=>cs.map((cc,j)=>`<tr class="${hitT.has(tt)?'hit':''}">${j?'<th></th>':`<th rowspan="1">${TTB[tt].name}</th>`}<td>${comboText(tt,cc)}</td><td>${oddsOf(tt,cc).toFixed(1)}倍</td></tr>`).join('')).join('')}</table>`;
-  $('result').innerHTML=`<div class="card" role="dialog" aria-label="レース結果"><h2>第${S.raceNo}レース 結果</h2><ol class="podium">${top}</ol>${pcTxt}${payTxt}${wins}<p class="note" style="margin:0 0 4px">払い戻し（100枚なら倍率×100枚）</p>${payt}<button type="button" class="primary" id="next">次のレースへ</button></div>`;
+  $('result').innerHTML=`<div class="card" role="dialog" aria-label="レース結果"><h2>第${S.raceNo}レース 結果</h2><ol class="podium">${top}</ol>${dqTxt}${pcTxt}${payTxt}${wins}<p class="note" style="margin:0 0 4px">払い戻し（100枚なら倍率×100枚）</p>${payt}<button type="button" class="primary" id="next">次のレースへ</button></div>`;
   $('result').hidden=false;
   refresh();
   $('next').focus();
