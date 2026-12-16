@@ -130,7 +130,8 @@ h2{margin:0;font-size:24px;line-height:1.1}
 .picbtn:focus-within .pic,.picbtn.drag .pic{outline:3px solid var(--gold);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .namebox input{width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 10px;font-size:16px;font-weight:700;min-height:44px}
-.namebox .acts{display:flex;gap:10px;margin-top:4px;font-size:13px;color:var(--muted)}
+.namebox .acts{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px;font-size:13px;color:var(--muted)}
+.link.dl{cursor:pointer}
 .link{background:none;padding:0;min-height:0;color:var(--muted);text-decoration:underline;font-size:13px}
 .odds{text-align:right}
 .odds .num{font-size:24px;line-height:1}
@@ -217,7 +218,7 @@ h2{margin:0;font-size:24px;line-height:1.1}
     <h2 style="font-size:20px">遊び方</h2>
     <ol>
       <li>出走表の上で券種を選びます。単勝・複勝は「＋」で買います。馬連・馬単・ワイド・3連複・3連単は、走者の「選ぶ」をタップして組み合わせを作り、「買う」を押します。馬単と3連単は1着から順にタップします。「ボックス」にすると、選んだ人の組み合わせを全部まとめて買えます。「人気順で選ぶ」「おまかせ」でも選べます。6人立てなので、複勝は2着まで、ワイドは3着までに入れば当たりです。何枚でも、何種類でも買えます。</li>
-      <li>レース画面のすぐ下の「スタート」でレースが始まります。距離はレースごとに芝1200m〜3200m（約0.6〜1.6周）で変わります。レース中は「⏩ 早送り」で3倍速にできます。スタートの下の「長いモード」をオンにすると、芝3000m〜3600mの長距離戦になり、1レースが約1分20秒かかります（技や逆転技も多めに出ます）。レースは横からのカメラで先頭集団を追い、右上の小さなコース図に全員の位置が顔アイコンで出ます。画面の外にいる後ろの走者は、左上の丸い小窓に先頭との差と一緒に映ります。最後の直線はスローになるので、競り合いをじっくり見てください。ときどき「ピュン」という音とともに画面が暗転し、超スローの競り合いになります。超スローの間は人間大砲・ワープ・超加速ターボなどの「逆転技」が飛び出すので、後ろの走者でも1着になれます。逆転技はレースの途中でも、後ろを走る人がときどき出します。たまにゴール前が砂埃で見えなくなり、そのあと「リプレイ検証」のスロー再生で着順が分かります。音は右上のボタンで消せます。レース中は走者がランダムに必殺技や妨害技を出し、当たった人は目を回して少し遅れます（技の出方もオッズに含めてあります）。1着の走者に賭けていれば「賭けた枚数 × オッズ」のチップが戻ります。</li>
+      <li>レース画面のすぐ下の「スタート」でレースが始まります。距離はレースごとに芝1200m〜3200m（約0.6〜1.6周）で変わります。レース中は「⏩ 早送り」で3倍速にできます。スタートの下の「長いモード」をオンにすると、芝3000m〜3600mの長距離戦になり、1レースが約1分20秒かかります（技や逆転技も多めに出ます）。レースは横からのカメラで先頭集団を追い、右上の小さなコース図に全員の位置が顔アイコンで出ます。画面の外にいる後ろの走者は、左上の丸い小窓に先頭との差と一緒に映ります。最後の直線はスローになるので、競り合いをじっくり見てください。ときどき「ピュン」という音とともに画面が暗転し、超スローの競り合いになります。超スローの間は人間大砲・ワープ・超加速ターボなどの「逆転技」が飛び出すので、後ろの走者でも1着になれます。まれに暗転が「プチュン」と音もなく来ます（約4レースに1回）。そのあと「激アツ！！」が出るか、スポットライトで踊った人がそのまま1着になれば、そのレースの払い戻しは2倍です。ただし踊った人が転んだら「ガセ」で、その人は最下位になります。スポットライトの踊りは、走者の名前の下の「踊りを入れる」から画像や動画（GeminiやVeoで作った踊りの動画など）を選ぶと差し替えられ、「踊りを見る」でいつでも確かめられます。逆転技はレースの途中でも、後ろを走る人がときどき出します。たまにゴール前が砂埃で見えなくなり、そのあと「リプレイ検証」のスロー再生で着順が分かります。音は右上のボタンで消せます。レース中は走者がランダムに必殺技や妨害技を出し、当たった人は目を回して少し遅れます（技の出方もオッズに含めてあります）。1着の走者に賭けていれば「賭けた枚数 × オッズ」のチップが戻ります。</li>
       <li>走者の絵をタップすると、自分の端末の画像に差し替えられます（画像のドラッグでも入ります）。「走り出し・全力疾走・ゴール」の3コマが横に並んだ画像を入れると、自動で切り分けて走らせます。画像はこのブラウザの中だけで使い、どこにも送りません。名前の欄は自由に書きかえられます。</li>
     </ol>
   </section>
@@ -248,6 +249,8 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saveNote='';}cat
 function showMsg(t){$('msg').textContent=t||'';}
 
 /* EFX: speed of cut-ins, blackout, judging and podium (1 = old speed) */
+/* プチュン演出が出る確率（全レースのうち）: rb=すぐ激アツ, win=スポットライトの人がそのまま1着, gase=踊って転んで最下位 */
+const PC_RATE={rb:0.075,win:0.075,gase:0.10};   /* 全レースの約25%（暗転レース40%の中で選ぶ） */
 const BO_RATE=0.4,DUST_RATE=0.25,EFX=0.7,PACE=0.72;   /* PACE: running tempo (1 = old) */let probs=[],odds=[],pop=[],tickets=[],step=50,phase='bet';
 // 券種（6人立て：複勝は2着まで、ワイドは3着まで）。払い戻し率は実際の競馬に近い値
 const TT=[
@@ -668,6 +671,7 @@ function drawSide(){
   }
   drawCut();
   drawGoal();
+  drawPuchun();
   ctx.setTransform(1,0,0,1,0,0);
 }
 function draw(){
@@ -1107,7 +1111,7 @@ function buildList(){
   S.horses.forEach((_,i)=>refreshActs(i));
 }
 function refreshActs(i){
-  $('acts'+i).innerHTML=(S.horses[i].img||S.horses[i].frames)?`<button type="button" class="link" data-revert="${i}">元の絵に戻す</button>`:'';
+  $('acts'+i).innerHTML=((S.horses[i].img||S.horses[i].frames)?`<button type="button" class="link" data-revert="${i}">元の絵に戻す</button>`:'')+`<button type="button" class="link" data-dshow="${i}">踊りを見る</button>`+(DANCE[i]&&DANCE[i].up?`<button type="button" class="link" data-dclear="${i}">踊りを消す</button>`:`<label class="link dl">踊りを入れる<input class="sr" type="file" accept="image/*,video/*" data-dance="${i}" aria-label="${i+1}番の踊りの画像か動画を選ぶ"></label>`);
 }
 function refreshPic(i){
   const pb=$('pb'+i);pb.querySelector('.pic').outerHTML=pic(i,true);
@@ -1204,6 +1208,8 @@ document.addEventListener('click',e=>{
     showMsg('');refresh();}
   else if(t.dataset.del!==undefined){tickets.splice(+t.dataset.del,1);refresh();}
   else if(t.dataset.revert!==undefined){const i=+t.dataset.revert;S.horses[i].img=null;S.horses[i].frames=null;save();refreshPic(i);}
+  else if(t.dataset.dshow!==undefined)previewDance(+t.dataset.dshow);
+  else if(t.dataset.dclear!==undefined)clearDance(+t.dataset.dclear);
 });
 $('clear').onclick=()=>{tickets=[];refresh();};
 $('cbox').onclick=()=>{boxMode=!boxMode;if(!boxMode&&pick.length>TTB[ttype].k)pick=pick.slice(0,TTB[ttype].k);refresh();};
@@ -1226,6 +1232,7 @@ $('list').addEventListener('input',e=>{
   save();
 });
 $('list').addEventListener('change',e=>{
+  if(e.target.dataset.dance!==undefined){const f=e.target.files&&e.target.files[0];const di=+e.target.dataset.dance;e.target.value='';if(f&&phase==='bet')setDanceFile(di,f);return;}
   const i=e.target.dataset.i;if(i===undefined||!e.target.files[0])return;
   loadImage(+i,e.target.files[0]);e.target.value='';
 });
@@ -1361,6 +1368,10 @@ function makeRace(){
   const late=[-R(0.25,0.45),R(0.25,0.45),R(-0.4,0.4),R(0.1,0.4)];
   order.forEach((h,r)=>{K[h]=R(-0.08,0.08);L[h]=r<4&&!bo?late[r]:R(-0.3,0.3);PH[h]=R(0,6.28);});
   const rc={order,T,Tb:T.slice(),K,L,PH,fx:[...Array(N)].map(()=>[]),ev:[],s:0,scale:1,long:isLong(),bo,dust:!bo&&Math.random()<DUST_RATE};
+  // プチュン: a rare kind of blackout race. it is picked after the result is drawn and never changes it,
+  // so the spotlight lands on the real winner (win) or the real last place (gase)
+  rc.pc=false;if(bo){let r=Math.random()*BO_RATE;for(const k of ['rb','win','gase']){if(r<PC_RATE[k]){rc.pc=k;break;}r-=PC_RATE[k];}}
+  rc.pcI=rc.pc==='win'?order[0]:rc.pc==='gase'?order[N-1]:-1;if(rc.pcI>=0)prepDance(rc.pcI);
   if(bo){
     rc.T[order[1]]=rc.T[order[0]]+R(0.008,0.03);
     for(let r=2;r<N;r++)if(rc.T[order[r]]<rc.T[order[r-1]]+0.01)rc.T[order[r]]=rc.T[order[r-1]]+R(0.02,0.06);
@@ -1377,7 +1388,8 @@ function makeRace(){
 /* ---------- sound (Web Audio, made on the spot) ---------- */
 let AC=null;
 function sndOn(){return S.sound!==false;}
-function audio(){if(!sndOn())return null;try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();}if(AC.state==='suspended')AC.resume();return AC;}catch(e){return null;}}
+let pcMute=false;
+function audio(){if(!sndOn()||pcMute)return null;try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();}if(AC.state==='suspended')AC.resume();return AC;}catch(e){return null;}}
 function tone(type,f0,f1,dur,vol,delay){const a=audio();if(!a)return;const t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();
   o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
@@ -1395,6 +1407,9 @@ const SND={
   pop(){for(let k=0;k<5;k++)tone('sine',600+k*150,300,0.07,0.15,k*0.06);},
   dust(){noise(1.1,0.45,'lowpass',1400,200);noise(0.6,0.2,'bandpass',900,300,0.2);},
   rewind(){for(let k=0;k<6;k++)tone('square',1500-k*180,700-k*80,0.05,0.05,k*0.045);noise(0.35,0.15,'highpass',3000,6000);},
+  spot(){noise(0.12,0.5,'lowpass',3000,400);tone('sawtooth',55,55,0.9,0.05,0.05);[659,784,880,784,659,784].forEach((f,k)=>tone('square',f,f,0.1,0.05,0.35+k*0.16));},
+  fall(){[392,370,349,262].forEach((f,k)=>tone('sawtooth',f,f*0.97,k<3?0.22:0.6,0.08,k*0.24));noise(0.3,0.35,'lowpass',900,120,0.95);},
+  premium(){[392,523,659,784,1047,1319,1568].forEach((f,k)=>tone('triangle',f,f*1.01,0.22,0.16,k*0.07));tone('sine',2093,2093,0.9,0.08,0.5);noise(0.6,0.12,'highpass',4000,9000,0.45);},
   goal(){[523,659,784,1047].forEach((f,k)=>tone('triangle',f,f,0.18,0.15,k*0.11));}
 };
 /* ---------- skills ---------- */
@@ -1532,6 +1547,134 @@ function drawGims(g){
   }
 }
 const MOVES={cannon:'人間大砲！',warp:'ワープ装置！',jet:'超加速ターボ！'};
+/* プチュン timeline: black and silent, (spotlight dance), rainbow or fall, fade back to the race */
+const PCK={rb:{hit:1.5,out:3.4,end:3.8},win:{spot:1.5,hit:4.1,out:5.9,end:6.3},gase:{spot:1.5,fall:4.1,out:5.7,end:6.1}};
+const pcBonus=k=>k==='rb'||k==='win';
+/* ---------- dance (spotlight) ----------
+   Priority: a dance file put in from the list > dance/d{n}.mp4 (or .png/.webp/.jpg) next to index.html > the built-in dance */
+const DANCE={},DANCE_TRIED={};
+function mkVid(){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.preload='auto';
+  v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';try{document.body.appendChild(v);}catch(e){}return v;}
+function dropDance(i){const m=DANCE[i];if(!m)return;try{if(m.type==='video'){m.el.pause();m.el.remove();}if(m.url)URL.revokeObjectURL(m.url);}catch(e){}delete DANCE[i];}
+function prepDance(i){if(i<0||DANCE[i]||DANCE_TRIED[i])return;DANCE_TRIED[i]=true;const n=i+1;
+  const tryImg=ex=>{if(!ex.length||DANCE[i])return;const im=new Image();im.onload=()=>{if(!DANCE[i])DANCE[i]={type:'img',el:im,up:false};};im.onerror=()=>tryImg(ex.slice(1));im.src=`dance/d${n}.${ex[0]}`;};
+  let v;try{v=mkVid();}catch(e){return tryImg(['png','webp','jpg']);}
+  const m={type:'video',el:v,up:false};DANCE[i]=m;
+  v.addEventListener('error',()=>{if(DANCE[i]===m){try{v.remove();}catch(e){}delete DANCE[i];}tryImg(['png','webp','jpg']);});
+  v.src=`dance/d${n}.mp4`;}
+function useDanceBlob(i,blob){dropDance(i);DANCE_TRIED[i]=true;const url=URL.createObjectURL(blob);
+  const isV=/^video\//.test(blob.type)||/\.(mp4|mov|m4v|webm)$/i.test(blob.name||'');
+  if(isV){const v=mkVid();v.src=url;DANCE[i]={type:'video',el:v,up:true,url};}
+  else{const im=new Image();im.src=url;DANCE[i]={type:'img',el:im,up:true,url};}}
+function danceStart(i){const m=DANCE[i];if(m&&m.type==='video'){try{m.el.currentTime=0;const q=m.el.play();if(q&&q.catch)q.catch(()=>{});}catch(e){}}}
+function danceStop(i){const m=DANCE[i];if(m&&m.type==='video'){try{m.el.pause();}catch(e){}}}
+/* dance files put in from the list are kept in this browser (IndexedDB) */
+let ddbP=null;
+function ddb(){if(!ddbP)ddbP=new Promise(res=>{try{const r=indexedDB.open('chip-keiba-dance',1);r.onupgradeneeded=()=>{try{r.result.createObjectStore('d');}catch(e){}};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null);}catch(e){res(null);}});return ddbP;}
+function ddbDo(mode,fn){return ddb().then(db=>new Promise(res=>{if(!db)return res(null);try{const tx=db.transaction('d',mode),rq=fn(tx.objectStore('d'));tx.oncomplete=()=>res(mode==='readonly'?rq.result:true);tx.onerror=tx.onabort=()=>res(null);}catch(e){res(null);}}));}
+function setDanceFile(i,f){
+  const okT=/^(image|video)\//.test(f.type)||/\.(mp4|mov|m4v|webm|png|jpe?g|webp|gif)$/i.test(f.name||'');
+  if(!okT){showMsg('踊りには画像か動画を選んでください');return;}
+  if(f.size>80e6){showMsg('この動画は大きすぎます（80MBまで）。短くしてから入れてください');return;}
+  useDanceBlob(i,f);refreshActs(i);
+  ddbDo('readwrite',st=>st.put(f,i)).then(ok=>showMsg(ok?`${i+1}番の踊りを入れました。「踊りを見る」で確かめられます`:`${i+1}番の踊りを入れました（このページを開いている間だけ使えます）`));
+}
+function clearDance(i){dropDance(i);DANCE_TRIED[i]=false;ddbDo('readwrite',st=>st.delete(i));refreshActs(i);showMsg(`${i+1}番の踊りを元に戻しました`);}
+function drawDancer(i,cx,fy,h,u,f){
+  const {W,H}=G,m=DANCE[i];
+  const ok=m&&(m.type==='video'?m.el.readyState>=2&&m.el.videoWidth>0:ready(m.el));
+  const b=0.42,n=Math.floor(u/b),p=(u%b)/b;
+  const hop=f?0:Math.sin(p*Math.PI)*H*0.05,sy=f?1:1-0.06*Math.cos(p*Math.PI*2),spin=(!f&&n%4===3)?Math.cos(p*Math.PI*2):1;
+  const tilt=f?0:(n%2?1:-1)*0.1*Math.sin(p*Math.PI),flip=!f&&n%2===1;
+  ctx.save();
+  if(f){ctx.translate(cx,fy+f*h*0.1);ctx.rotate(f*(Math.PI/2)*0.95);ctx.translate(-cx,-fy);}
+  if(ok){
+    const el=m.el,w0=m.type==='video'?el.videoWidth:el.naturalWidth,h0=m.type==='video'?el.videoHeight:el.naturalHeight;
+    let dh=h*1.05,dw=dh*w0/h0;if(dw>W*0.9){dw=W*0.9;dh=dw*h0/w0;}
+    if(m.type==='video'){   // the video already dances, so it is shown as it is
+      const r0=Math.min(dw,dh)*0.06;ctx.save();rr(cx-dw/2,fy-dh,dw,dh,r0);ctx.clip();ctx.drawImage(el,cx-dw/2,fy-dh,dw,dh);ctx.restore();
+      ctx.lineWidth=Math.max(2,H*0.008);ctx.strokeStyle='rgba(255,250,215,.9)';rr(cx-dw/2,fy-dh,dw,dh,r0);ctx.stroke();
+    }else{
+      ctx.translate(cx,fy-hop);ctx.rotate(tilt);ctx.scale((flip?-1:1)*spin*(2-sy),sy);
+      ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=h*0.05;ctx.drawImage(el,-dw/2,-dh,dw,dh);
+    }
+    ctx.restore();return;}
+  const o=imgs[i];
+  if(o&&o.type==='sprite'){
+    const seq=[2,1,2,0],im=o.frames[f?1:seq[n%4]];
+    if(ready(im)){const dh=h,dw=dh*im.naturalWidth/im.naturalHeight;
+      ctx.translate(cx,fy-hop);ctx.rotate(tilt);ctx.scale((flip?-1:1)*spin*(2-sy),sy);
+      ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=h*0.05;ctx.shadowOffsetX=h*0.02;ctx.drawImage(im,-dw/2,-dh,dw,dh);ctx.restore();return;}
+  }
+  ctx.translate(cx,fy-hop);ctx.rotate(tilt);ctx.scale(spin*(2-sy),sy);ctx.translate(-cx,-fy);
+  cutPortrait(i,cx,fy,h*0.9,flip);ctx.restore();
+}
+function drawConfetti(u){const {W,H}=G;
+  for(let k=0;k<40;k++){const r1=((k*73)%97)/97,r2=((k*41)%89)/89,q=(u*(0.32+r2*0.3)+r1)%1;
+    const x=W*(((k*37)%101)/101)+Math.sin(u*3+k)*W*0.03,y=-H*0.05+q*H*1.1,s=Math.max(3,H*0.012);
+    ctx.save();ctx.translate(x,y);ctx.rotate(u*4+k);ctx.fillStyle=`hsl(${(k*47)%360},90%,60%)`;ctx.fillRect(-s,-s/2,s*2,Math.max(1,s*Math.abs(Math.cos(u*6+k))));ctx.restore();}}
+/* preview of the dance from the list (bet screen only) */
+let dprev=null;
+function previewDance(i){if(phase!=='bet'||dprev)return;prepDance(i);dprev={i,t:0,last:performance.now()};danceStart(i);
+  try{cv.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}SND.spot();requestAnimationFrame(dprevTick);}
+function dprevTick(now){if(!dprev)return;dprev.t+=Math.min(0.05,Math.max(0,(now-dprev.last)/1000));dprev.last=now;
+  const T=4.5;if(dprev.t>=T||phase!=='bet'){danceStop(dprev.i);dprev=null;draw();return;}
+  draw();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,dprev.t/0.15,(T-dprev.t)/0.3));drawSpot(dprev.i,dprev.t,null);ctx.restore();ctx.setTransform(1,0,0,1,0,0);
+  requestAnimationFrame(dprevTick);}
+function drawSpot(i,u,fallU){
+  const {W,H}=G,cx=W/2,fy=H*0.93,on=Math.min(1,u/0.12);
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.globalAlpha=on;
+  const cg=ctx.createLinearGradient(0,0,0,fy);cg.addColorStop(0,'rgba(255,250,215,.15)');cg.addColorStop(1,'rgba(255,250,215,.55)');
+  ctx.fillStyle=cg;ctx.beginPath();ctx.moveTo(cx-W*0.05,0);ctx.lineTo(cx+W*0.05,0);ctx.lineTo(cx+H*0.38,fy);ctx.lineTo(cx-H*0.38,fy);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,250,215,.45)';ctx.beginPath();ctx.ellipse(cx,fy,H*0.4,H*0.06,0,0,7);ctx.fill();
+  // the runner dances; on a fake-out it trips and falls flat
+  const h=H*0.62,f=fallU==null?0:Math.min(1,fallU/0.35);
+    if(!f&&u>0.4){for(let k=0;k<2;k++){const sw=Math.sin(u*1.6+k*Math.PI)*0.35,x0=k?W*1.02:-W*0.02;ctx.save();ctx.translate(x0,-H*0.02);ctx.rotate((k?1:-1)*(0.55+sw));
+    ctx.fillStyle=k?'rgba(120,180,255,.16)':'rgba(255,120,200,.16)';ctx.beginPath();ctx.moveTo(-W*0.01,0);ctx.lineTo(W*0.01,0);ctx.lineTo(H*0.22,H*1.3);ctx.lineTo(-H*0.22,H*1.3);ctx.closePath();ctx.fill();ctx.restore();}}
+  drawDancer(i,cx,fy,h,u,f);
+  if(!f&&u>0.3)drawConfetti(u-0.3);
+  if(!f){const fs=Math.max(14,H*0.07);for(let k=0;k<3;k++){const q=((u*0.8+k/3)%1);ctx.globalAlpha=on*(1-q);bigText(k%2?'♪':'♫',cx+(k-1)*H*0.32+Math.sin(q*6)*H*0.03,fy-h*0.7-q*H*0.25,fs,'#ffd23f','center');}ctx.globalAlpha=on;
+    const t1=`${i+1}番 ${S.horses[i].name}`,fs1=fitFont(t1,W*0.8,Math.min(H*0.08,W*0.055));bigText(t1,cx,H*0.1,fs1,'#fff','center');
+    if(u>0.6){const fs2=Math.min(H*0.13,W*0.09)*(1+0.08*Math.sin(u*10));bigText('勝ち確！？',cx,H*0.24,fs2,'#ffd23f','center');}}
+  else{const fs=Math.min(H*0.2,W*0.14)*(1+0.3*Math.max(0,1-fallU/0.25));ctx.save();ctx.translate(cx,H*0.2);ctx.rotate(-0.08);bigText('ガセ！！',0,0,fs,'#c9ced6','center');ctx.restore();
+    const t2='…と見せかけて転んだ！',fs2=fitFont(t2,W*0.8,Math.min(H*0.08,W*0.055));bigText(t2,cx,H*0.38,fs2,'#fff','center');
+    for(let k=0;k<4;k++){const a0=fallU*5+k*Math.PI/2;star(cx+h*0.42+Math.cos(a0)*H*0.06,fy-h*0.12+Math.sin(a0)*H*0.025,H*0.025,a0,'#ffd23f');}}
+  ctx.restore();
+}
+function drawPuchun(){
+  if(!bo||!bo.pc)return;const {W,H}=G,t=bo.pt,D=PCK[bo.pc],i=race?race.pcI:-1;
+  const rev=D.hit!=null?D.hit:D.fall;
+  if(t<D.end){
+    if(t<(D.spot!=null?D.spot:D.hit)){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+      if(t<0.16){const k=t/0.16,lw=W*(1-k)*0.9,lh=Math.max(2,H*0.012*(1-k));ctx.fillStyle=`rgba(255,255,255,${1-k*0.6})`;ctx.fillRect(W/2-lw/2,H/2-lh/2,lw,lh);
+        ctx.beginPath();ctx.arc(W/2,H/2,Math.max(1.5,H*0.01*(1-k)),0,7);ctx.fill();}
+      return;}
+    const a=t<D.out?1:Math.max(0,1-(t-D.out)/(D.end-D.out));
+    if(D.spot!=null&&(t<rev||D.fall!=null)){ctx.save();ctx.globalAlpha=a;drawSpot(i,t-D.spot,D.fall!=null&&t>=D.fall?t-D.fall:null);ctx.restore();return;}
+    const u=t-D.hit;
+    ctx.save();ctx.globalAlpha=a;
+    const cx=W/2,cy=H*0.52,R0=Math.hypot(W,H);
+    for(let k=0;k<24;k++){const a0=u*1.4+k*Math.PI/12;ctx.fillStyle=`hsl(${(k*15+u*240)%360},95%,${k%2?58:66}%)`;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a0)*R0,cy+Math.sin(a0)*R0);ctx.lineTo(cx+Math.cos(a0+Math.PI/12+0.01)*R0,cy+Math.sin(a0+Math.PI/12+0.01)*R0);ctx.closePath();ctx.fill();}
+    const rg=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(W,H)*0.55);rg.addColorStop(0,'rgba(255,255,255,.95)');rg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+    if(u<0.25){ctx.fillStyle=`rgba(255,255,255,${1-u/0.25})`;ctx.fillRect(0,0,W,H);}
+    const pop=1+0.35*Math.max(0,1-u/0.3),fs=Math.min(H*0.22,W*0.15)*pop;
+    ctx.save();ctx.translate(cx,cy-H*0.08);ctx.rotate(-0.06+0.02*Math.sin(u*9));
+    const tg=ctx.createLinearGradient(-fs*2,0,fs*2,0);for(let k=0;k<=6;k++)tg.addColorStop(k/6,`hsl(${(k*60+u*300)%360},100%,55%)`);
+    bigText('激アツ！！',0,0,fs,tg,'center');ctx.restore();
+    const fs2=fitFont('当たれば払い戻し2倍！',W*0.8,Math.min(H*0.09,W*0.06));
+    rr(cx-W*0.42,cy+H*0.12,W*0.84,fs2*1.6,fs2*0.4);ctx.fillStyle='rgba(20,22,28,.88)';ctx.fill();
+    bigText('当たれば払い戻し2倍！',cx,cy+H*0.12+fs2*0.8,fs2,'#ffd23f','center');
+    ctx.restore();
+  }
+  // after the reveal: a rainbow frame stays on for the rest of the race
+  if(pcBonus(bo.pc)&&t>=rev&&phase==='running'){const u=t-rev,b=Math.max(4,H*0.018);ctx.save();ctx.globalAlpha=t<D.end?0.6:1;
+    const fg=ctx.createLinearGradient(0,0,W,H);for(let k=0;k<=6;k++)fg.addColorStop(k/6,`hsl(${(k*60+bobT*120)%360},100%,55%)`);
+    ctx.strokeStyle=fg;ctx.lineWidth=b;ctx.strokeRect(b/2,b/2,W-b,H-b);
+    if(t>=D.end){const fs=Math.max(11,H*0.04),txt='激アツ 払い戻し2倍';ctx.font=`700 ${fs}px "Zen Kaku Gothic New",sans-serif`;const w=ctx.measureText(txt).width;
+      rr(W-w-fs*1.6-b,H-fs*2.2-b,w+fs*1.2,fs*1.6,fs*0.4);ctx.fillStyle=fg;ctx.fill();ctx.fillStyle='#14161c';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(txt,W-w-fs-b,H-fs*1.4-b);}
+    ctx.restore();}
+}
 function makeFinal(rc){
   const sA=rc.sA,w=rc.order[0],pre=(i,s)=>basePos(rc,i,s);
   for(let i=0;i<N;i++){let g=0;while(pre(i,sA)>0.95&&g++<80)rc.Tb[i]*=1.01;g=0;while(pre(i,sA)<0.85&&g++<80)rc.Tb[i]*=0.99;}
@@ -1573,7 +1716,7 @@ function runRace(t){
   race=makeRace();const rc=race;view='side';flash=0;let battle=false;
   const {order,T}=rc,end=Math.max(...T)+0.6,t4=T[order[3]];
   mini=null;
-  goalFx=null;dust=null;replaying=false;replayFrz=false;let last=null,callTimer=0,stage=0,prev=Array(N).fill(0),lead=-1,cutGap=0,leadCuts=0,evI=0,impI=0,beatT=0,goalSnd=false;cut=null;ultI=-1;bo=null;
+  pcMute=false;goalFx=null;dust=null;replaying=false;replayFrz=false;let last=null,callTimer=0,stage=0,prev=Array(N).fill(0),lead=-1,cutGap=0,leadCuts=0,evI=0,impI=0,beatT=0,goalSnd=false;cut=null;ultI=-1;bo=null;
   setCall(`芝${RD}m、スタートしました！`);
   const frame=now=>{
     const dt=last===null?0:Math.min(0.05,(now-last)/1000);last=now;
@@ -1589,7 +1732,13 @@ function runRace(t){
     const hold=!cut||cut.kind==='battle'?(fxOn?0.55:0.72):cut.kind==='ult'?0.08:0.3;
     const pm=cur.reduce((a,b)=>a+b,0)/N;
     let target=slow?0.28*0.88:hold*PACE*(rc.long?LONGK:1)*Math.pow(G.D0/vOf(pm),0.4);
-    if(bo){bo.t+=dt*EFX;
+    if(bo&&bo.pc&&bo.pt<PCK[bo.pc].end){const p0=bo.pt,D=PCK[bo.pc],cr=(x)=>x!=null&&p0<x&&bo.pt>=x;bo.pt+=dt*EFX;
+      if(cr(D.spot)){pcMute=false;SND.spot();danceStart(rc.pcI);setCall(`スポットライト！ ${label(rc.pcI)}が踊り出した！ 勝ち確か……！？`);callTimer=99;}
+      if(cr(D.hit)){pcMute=false;SND.premium();flash=1;setCall(D.spot!=null?`本物だ！ ${label(rc.pcI)}に激アツ！ 当たれば払い戻し2倍！`:'激アツ！ プチュン演出が出た！ 当たれば払い戻し2倍！');callTimer=99;}
+      if(cr(D.fall)){SND.fall();setCall(`……と見せかけて${label(rc.pcI)}が転んだ！ ガセでした！`);callTimer=99;}
+      if(bo.pt>=D.end){danceStop(rc.pcI);bo.t=0.9;bo.said=true;setCall(pcBonus(bo.pc)?'激アツの超スロー！ ここから何が起きる……！':'気を取り直して超スロー！ ここから何が起きる……！');}
+      target=0;rc.scale=Math.min(rc.scale,0.02);}
+    else if(bo){bo.t+=dt*EFX;
       if(bo.t<0.75){target=0.0;rc.scale=Math.min(rc.scale,0.02);}
       else if(rc.s<T[order[1]]+0.04){target=0.1;beatT-=dt;if(beatT<=0){SND.beat();beatT=0.85;}}
       else{if(!bo.end)bo.end=bo.t;}
@@ -1613,7 +1762,8 @@ function runRace(t){
       if(pt0<RP.a&&t>=RP.a){SND.rewind();setCall('リプレイで検証します！');callTimer=99;}
       if(pt0<RP.c&&t>=RP.c){SND.cut();setCall(`リプレイ検証の結果、1着は ${label(goalFx.w)}！`);callTimer=99;}}
     else if(goalFx){goalFx.t+=dt*EFX;if(goalFx.photo&&goalFx.t>1.3&&!goalFx.said){goalFx.said=true;SND.cut();setCall(`写真判定の結果、1着は ${label(goalFx.w)}！`);callTimer=99;}}
-    if(rc.bo&&!bo&&rc.s>=rc.sA-0.06){if(view!=='side'){view='side';camP=camT;}cut=null;bo={t:0};stage=3;SND.pyun();setCall('……！');callTimer=99;}
+    if(rc.bo&&!bo&&rc.s>=rc.sA-0.06){if(view!=='side'){view='side';camP=camT;}cut=null;mini=null;bo={t:0,pc:rc.pc,pt:0};stage=3;
+      if(bo.pc){pcMute=true;setCall('　');}else SND.pyun();if(!bo.pc)setCall('……！');callTimer=99;}
     if(bo&&rc.fin&&rc.s>=rc.sA)rc.fin.forEach((f,i)=>{if(f.m==='run'||f.fired)return;
       if((rc.s-rc.sA)/f.span<{cannon:0.18,warp:0.27,jet:0.3}[f.m])return;f.fired=true;
       startCut('skill',i,null,{final:true,name:MOVES[f.m]});
@@ -1666,7 +1816,7 @@ function showOrder(rank){
 function gapText(g){return g<0.03?'ハナ差':g<0.06?'アタマ差':g<0.09?'クビ差':g<0.14?'1/2馬身差':g<0.24?'1馬身差':'2馬身以上の差';}
 function finish(rc,t){
   const {order,T}=rc,w=order[0],o3=order.slice(0,3);
-  const won=paidTix.map(tk=>({tk,p:tPay(tk,o3)})).filter(x=>x.p>0),pay=won.reduce((a,x)=>a+x.p,0);
+  const mul=pcBonus(rc.pc)?2:1,won=paidTix.map(tk=>({tk,p:tPay(tk,o3)*mul})).filter(x=>x.p>0),pay=won.reduce((a,x)=>a+x.p,0);
   S.chips+=pay;
   S.history.unshift({no:S.raceNo,num:w+1,name:S.horses[w].name,bet:t,pay});
   S.history=S.history.slice(0,8);
@@ -1675,12 +1825,13 @@ function finish(rc,t){
   lastOrder='';showOrder(order);$('order').querySelector('i').textContent='着順';
   setCall(`1着は ${label(w)}！ 2着と${gapText(T[order[1]]-T[w])}`);
   const top=order.slice(0,3).map((h,k)=>`<li><span class="pl">${k+1}着</span>${pic(h,true,k?1:2)}<span><b>${esc(S.horses[h].name)}</b><br><small>${odds[h].toFixed(1)}倍・${pop[h]}番人気${k?'・'+gapText(T[h]-T[order[k-1]]):''}</small></span></li>`).join('');
+  const pcTxt=pcBonus(rc.pc)?`<p class="pay" style="background:linear-gradient(90deg,#ff4d6d,#ffd23f,#3ddc97,#3a86ff,#b15cff);color:#14161c">プチュン激アツ！ このレースは払い戻し<b>2倍</b>${pay>0?'でした':'（今回ははずれ）'}</p>`:'';
   const payTxt=!t?`<p class="pay miss">今回は見学でした</p>`:pay>0?`<p class="pay">当たり！ <b>${fmt(pay)}</b> 枚もどりました（買ったのは${fmt(t)}枚）</p>`:`<p class="pay miss">はずれ… <b>${fmt(t)}</b> 枚へりました</p>`;
   const wins=won.length?`<ul class="wins">${won.map(x=>`<li>${TTB[x.tk.t].name} ${tLabel(x.tk)}（1点 ${fmt(x.tk.amt)}枚）→ <b>${fmt(x.p)}枚</b></li>`).join('')}</ul>`:'';
   const [a,b,c]=o3,hitT=new Set(won.map(x=>x.tk.t));
   const rows=[['tan',[[a]]],['fuku',[[a],[b]]],['umaren',[[a,b].sort((x,y)=>x-y)]],['umatan',[[a,b]]],['wide',[[a,b],[a,c],[b,c]].map(p=>p.sort((x,y)=>x-y))],['trio',[[a,b,c].sort((x,y)=>x-y)]],['tri',[[a,b,c]]]];
   const payt=`<table class="payt"><caption class="sr">券種ごとの払い戻し</caption>${rows.map(([tt,cs])=>cs.map((cc,j)=>`<tr class="${hitT.has(tt)?'hit':''}">${j?'<th></th>':`<th rowspan="1">${TTB[tt].name}</th>`}<td>${comboText(tt,cc)}</td><td>${oddsOf(tt,cc).toFixed(1)}倍</td></tr>`).join('')).join('')}</table>`;
-  $('result').innerHTML=`<div class="card" role="dialog" aria-label="レース結果"><h2>第${S.raceNo}レース 結果</h2><ol class="podium">${top}</ol>${payTxt}${wins}<p class="note" style="margin:0 0 4px">払い戻し（100枚なら倍率×100枚）</p>${payt}<button type="button" class="primary" id="next">次のレースへ</button></div>`;
+  $('result').innerHTML=`<div class="card" role="dialog" aria-label="レース結果"><h2>第${S.raceNo}レース 結果</h2><ol class="podium">${top}</ol>${pcTxt}${payTxt}${wins}<p class="note" style="margin:0 0 4px">払い戻し（100枚なら倍率×100枚）</p>${payt}<button type="button" class="primary" id="next">次のレースへ</button></div>`;
   $('result').hidden=false;
   refresh();
   $('next').focus();
@@ -1701,6 +1852,7 @@ sndBtn();
 pickDist();newOdds();buildTabs();
 for(let i=0;i<N;i++)loadHorseImage(i);
 buildList();layout();refresh();
+for(let i=0;i<N;i++)ddbDo('readonly',st=>st.get(i)).then(b=>{if(b&&!DANCE[i]){useDanceBlob(i,b);refreshActs(i);}});
 if(S.chips<10)setCall('チップがなくなりました。「1,000枚でやり直す」から再開できます');
 else setCall(`芝${RD}m（約${(RD/2000).toFixed(1)}周）。賭ける走者を選んで、スタートを押してください`);
 }
